@@ -1,0 +1,153 @@
+/* 1. 背景图 */
+#web_bg {
+    background-image: url('/img/bg.jpg') !important;
+    background-size: cover !important;
+    background-attachment: fixed !important;
+    background-position: center !important;
+}
+
+/* 2. 把所有父级大容器变透明 */
+body, #page, #content-inner, .layout, #recent-posts {
+    background: transparent !important;
+}
+
+/* 3. 左侧文章卡片【外壳】半透明 */
+.recent-post-item {
+    background: rgba(255, 255, 255, 0.4) !important; /* 这里控制透明度 */
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border-radius: 12px !important;
+    border: none !important;
+}
+
+/* 4. 右侧卡片半透明 */
+#aside-content .card-widget {
+    background: rgba(255, 255, 255, 0.4) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border-radius: 12px !important;
+}
+
+/* 5. 核心杀手锏：干掉左侧卡片【内层】所有默认的白底！ */
+.recent-post-info,
+.recent-post-item .recent-post-info,
+.recent-post-item .article-title,
+.recent-post-item .article-meta-wrap,
+.recent-post-item .content {
+    background: transparent !important;
+}
+/* ==========================================
+   针对文章详情页（Post Page）的专属设置
+   ========================================== */
+
+/* 1. 让文章页顶部（Banner）完全透明，去掉蓝色和默认图片 */
+#page-header.post-bg {
+    background: transparent !important;
+    background-image: none !important;
+}
+#page-header.post-bg::before {
+    background: transparent !important;
+    opacity: 0 !important; 
+}
+
+/* 2. 将左侧正文的主容器变成和右侧一样的毛玻璃 */
+.layout > div:first-child:not(.recent-posts),
+#post {
+    background: rgba(255, 255, 255, 0.4) !important; /* 0.4 保持和首页一致的透明度 */
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border-radius: 12px !important;
+    border: none !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* 3. 干掉正文区域内部可能残留的白底 */
+#article-container,
+.post-content {
+    background: transparent !important;
+}
+
+/* 4. 确保顶部文字清晰可见（加阴影） */
+#post-info .post-title,
+#post-info .post-meta {
+    color: #fff !important; 
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8) !important; 
+}
+/* ==========================================
+   仅把底部的页脚（Footer）变为纯透明
+   ========================================== */
+#footer, 
+#footer-wrap, 
+.footer-inner,
+#ft {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    backdrop-filter: none !important; /* 彻底干掉模糊 */
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+/* ==========================================
+   顺手把那个蓝色的“上一篇”块也透明化
+   ========================================== */
+.post-nav {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.post-nav .post-nav-item {
+    background: transparent !important;
+    border: none !important;
+}
+
+/* 确保页脚里的文字在浅色半透明背景下是深色 */
+#footer, 
+#footer a,
+#footer span,
+#footer .copyright {
+    color: #333 !important;
+}
+/* ==========================================
+   修复文章底部版权声明和标签看不清的问题
+   ========================================== */
+
+/* 1. 版权信息框内的所有文字、标题和链接变黑 */
+.post-copyright,
+.post-copyright__title,
+.post-copyright__content,
+.post-copyright__content a,
+.post-copyright__original,
+.post-copyright__reprint {
+    color: #333 !important; 
+}
+
+/* 稍微加深版权框的边框，让它看起来更清晰 */
+.post-copyright {
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+    background: rgba(255, 255, 255, 0.6) !important; /* 稍微给版权框加一点白底，显得字更清楚 */
+}
+
+/* 2. 文章底部的标签（TIC例会、个人博客）变黑 */
+.post-tags a,
+.tag-link {
+    color: #333 !important;
+    background: rgba(255, 255, 255, 0.6) !important; /* 标签也加一点点白底 */
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+/* 鼠标移上去时的颜色（用主题原来的蓝色） */
+.post-tags a:hover {
+    color: #fff !important;
+    background: #49b1f5 !important;
+}
+
+/* 3. 确保正文里的加粗、代码块和段落文字都是深色 */
+#article-container,
+#article-container p,
+#article-container strong,
+#article-container code {
+    color: #333 !important;
+}
